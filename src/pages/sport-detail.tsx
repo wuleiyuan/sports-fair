@@ -2,7 +2,7 @@
 // 时间范围筛选 + 趋势图 + 完整活动列表（心率/海拔/源）
 // 2026-09-28: 重构 sport-aware header（按 sport.key 切换 headline 主指标）+ 0 inline styles
 
-import { CSSProperties, FC, useMemo, useState } from 'react';
+import { CSSProperties, FC, Fragment, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Layout from '@/components/Layout';
@@ -744,7 +744,7 @@ const SportDetail = () => {
                       ).slice(0, 10);
                       const source = detectSource(act.name);
                       return (
-                        <>
+                        <Fragment key={`row-${act.run_id}`}>
                           <tr
                             key={`row-${act.run_id}`}
                             className={styles.tableRow}
@@ -807,7 +807,7 @@ const SportDetail = () => {
                               </td>
                             </tr>
                           )}
-                        </>
+                        </Fragment>
                       );
                     })}
                   </tbody>
