@@ -1,32 +1,27 @@
 /**
- * v2.3.3 — Service Worker
+ * v2.4.0 — Service Worker
  *
- * 策略：
- *   1. 静态资源 (HTML/JS/CSS/SVG/images) — stale-while-revalidate
- *      优先返回 cache，后台异步更新 cache，下次访问拿到新版本
- *   2. JSON 数据 (activities.json / health_stats.json / training_advice.json)
- *      — cache-first + 24h TTL
- *      离线时直接用本地缓存，运动数据 24h 内基本不变
- *   3. /api/* — network-only（LLM 调用不能 cache 死）
- *   4. 其他 — network-first，失败 fallback 到 cache
+ * 策略（v2.4.0 重构，修掉「刷新 /sports/Hiking 出现裸 Offline 文本」）：
+ *   1. 导航请求 (mode=navigate, SPA 深链接) — network-first
+ *      成功: 返回网络 HTML 并把 App Shell 存到 cache('/')
+ *      失败: 回退 cache('/') 让 SPA router 接管；再失败才给 HTML 错误页
+ *      ⚠️ 绝不能把纯文本 'Offline' 当导航响应 —— 浏览器会直接显示那两个字
+ *   2. JSON 数据 (activities.json 等) — stale-while-revalidate
+ *      离线且无缓存: 返回合法空 JSON，而不是文本 Offline
+ *   3. 同源静态资源 — stale-while-revalidate
+ *      离线且无缓存: 返回 404 空响应（资源加载失败，不污染页面）
+ *   4. /api/* — network-only (LLM 调用不缓存)
  *
- * 版本：sports-fair-v2.3.3
- * 升级时改 CACHE_VERSION 即可触发旧 cache 清理
+ * 版本：sports-fair-v2.4.0 —— bump 触发旧 cache 清理
  *
- * v2.3.1 (2026-09-29): 升级版本号强制清旧 cache。
- *   现象：用户报告 activities.json 缓存了 09-15 数据, 但 git 上的 cron sync
- *   commit (434c16f) 早在 09-28 推上去了。原因是 SW 的 cache-first + 24h TTL
- *   把 stale 数据封住了, 即使 Vercel 重新 build + 部署新 bundle 也救不回
- *   老 SW 的缓存。bump CACHE_VERSION 让 SW 检测到版本不匹配 → 删除整个
- *   STATIC_CACHE + DATA_CACHE → 下次 fetch 拿到最新数据。
- *
- * v2.3.3 (2026-10-10): 再次 bump — 上一轮 292de9e (v2.3.2) 后用户反馈页面
- *   卡片仍是白色。诊断：Vercel CDN 边缘缓存 + 浏览器 SW 双重持有旧 CSS。
- *   bump 到 v2.3.3 强制 SW detect version mismatch → 清整个 STATIC/DATA CACHE
- *   → 下次 fetch 拿到 14:02 重 build 的新 CSS（含 --color-activity-card:
- *   #f5f5f7 + --k-card-bg: #f5f5f7）。
+ * 历史坑:
+ *   v2.3.3 及之前所有请求(含 HTML 导航)都走 staleWhileRevalidate。
+ *   SPA 深链接 /sports/Hiking 从没被 precache → cache miss → 走网络 →
+ *   网络抖动 fetch 失败 → catch 里 new Response('Offline', {status:503})
+ *   → 浏览器把裸文本 Offline 当整页渲染。
+ *   另外旧 HTML 引用旧 hash 的 JS, 部署新版本后旧 hash 404 → 白屏。
  */
-const CACHE_VERSION = 'sports-fair-v2.3.3';
+const CACHE_VERSION = 'sports-fair-v2.4.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
@@ -34,7 +29,7 @@ const PRECACHE_URLS = [
   '/',
   '/manifest.json',
   '/images/favicon.png',
-  '/images/favicon-1024.png', // v2.5.26: 1024x1024 主图
+  '/images/favicon-1024.png',
   '/images/og-image.png',
 ];
 
@@ -47,20 +42,30 @@ const DATA_URL_PATTERNS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches
+      .open(STATIC_CACHE)
+      // 单个 precache 失败不能拖垮整个 SW 安装
+      .then((cache) =>
+        Promise.all(
+          PRECACHE_URLS.map((url) => cache.add(url).catch(() => undefined))
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames
-          .filter((name) => name !== STATIC_CACHE && name !== DATA_CACHE)
-          .map((name) => caches.delete(name))
+    caches
+      .keys()
+      .then((cacheNames) =>
+        Promise.all(
+          cacheNames
+            .filter((name) => name !== STATIC_CACHE && name !== DATA_CACHE)
+            .map((name) => caches.delete(name))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
@@ -68,42 +73,76 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // 只处理 GET
   if (request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) return;
 
-  // API 请求：network-only (LLM 调用)
-  if (url.pathname.startsWith('/api/')) {
-    return; // 默认浏览器行为
+  // API 请求：network-only
+  if (url.pathname.startsWith('/api/')) return;
+
+  // ---- 1. 导航请求 (SPA 深链接)：network-first ----
+  if (request.mode === 'navigate') {
+    event.respondWith(networkFirstNavigation(request));
+    return;
   }
 
-  // JSON 数据：cache-first + 后台更新
+  // ---- 2. JSON 数据：stale-while-revalidate ----
   if (DATA_URL_PATTERNS.some((p) => p.test(url.pathname))) {
-    event.respondWith(staleWhileRevalidate(request, DATA_CACHE));
+    event.respondWith(staleWhileRevalidate(request, DATA_CACHE, 'json'));
     return;
   }
 
-  // 同源静态资源：stale-while-revalidate
-  if (url.origin === self.location.origin) {
-    event.respondWith(staleWhileRevalidate(request, STATIC_CACHE));
-    return;
-  }
+  // ---- 3. 同源静态资源：stale-while-revalidate ----
+  event.respondWith(staleWhileRevalidate(request, STATIC_CACHE, 'asset'));
 });
 
-async function staleWhileRevalidate(request, cacheName) {
+/** 导航：先网络，失败回退 App Shell，绝不给裸文本 Offline */
+async function networkFirstNavigation(request) {
+  const cache = await caches.open(STATIC_CACHE);
+  try {
+    const response = await fetch(request);
+    if (!response || !response.ok) {
+      throw new Error(`navigation status ${response && response.status}`);
+    }
+    // SPA 所有路由返回同一个 index.html，统一以 '/' 为 key 缓存
+    cache.put('/', response.clone()).catch(() => undefined);
+    return response;
+  } catch (err) {
+    const shell = (await cache.match('/')) || (await cache.match(request));
+    if (shell) return shell;
+    // 彻底没缓存：至少返回 HTML，不要暴露裸文本 Offline
+    return new Response(
+      '<!doctype html><html lang="zh"><head><meta charset="utf-8">' +
+        '<title>离线 · 运动集市</title></head><body>' +
+        '<h1>当前离线</h1><p>网络恢复后刷新即可。</p></body></html>',
+      {
+        status: 503,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      }
+    );
+  }
+}
+
+/** 静态资源/数据：stale-while-revalidate，离线无缓存给类型正确的空响应 */
+async function staleWhileRevalidate(request, cacheName, kind) {
   const cache = await caches.open(cacheName);
   const cachedResponse = await cache.match(request);
 
   const fetchPromise = fetch(request)
     .then((networkResponse) => {
-      if (networkResponse && networkResponse.status === 200) {
-        cache.put(request, networkResponse.clone());
+      if (networkResponse && networkResponse.ok) {
+        cache.put(request, networkResponse.clone()).catch(() => undefined);
       }
       return networkResponse;
     })
     .catch(() => {
-      // 网络挂了，离线时返回 cached
       if (cachedResponse) return cachedResponse;
-      return new Response('Offline', { status: 503 });
+      if (kind === 'json') {
+        return new Response('[]', {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response('', { status: 404 });
     });
 
   return cachedResponse || fetchPromise;
