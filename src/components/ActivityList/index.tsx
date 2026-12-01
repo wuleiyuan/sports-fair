@@ -611,55 +611,29 @@ const ActivityList: React.FC = () => {
     };
   }, [interval, sportType]);
 
-  // compute list height = viewport height - filter container height
+  // Virtual list viewport height.
+  // 之前用 window.innerHeight - 容器 getBoundingClientRect().top 计算。
+  // /summary 页顶部加了 PB 卡片后, 容器被推到 ~535px, 在 900px 视口下
+  // 列表只剩 357px, 640px 视口下只剩 100px —— 比一张卡(620px)还矮,
+  // 于是卡片被 VirtualList 裁掉下半截 (柱状图/文字错位, 大片空白)。
+  // 修复: 只减筛选栏高度, 并保证至少完整显示一行卡片。
+  const updateListHeight = useCallback(() => {
+    const filterH = filterRef.current?.clientHeight || 0;
+    const minH = rowHeight > 0 ? rowHeight + 40 : 660;
+    const h = Math.max(minH, window.innerHeight - filterH - 100);
+    setListHeight(h);
+  }, [rowHeight]);
+
   useEffect(() => {
-    const updateListHeight = () => {
-      const filterH = filterRef.current?.clientHeight || 0;
-      const containerEl = containerRef.current;
-      let topOffset = 0;
-      if (containerEl) {
-        const rect = containerEl.getBoundingClientRect();
-        topOffset = Math.max(0, rect.top);
-      }
-      const base = topOffset || filterH || 0;
-      // Try to compute a dynamic bottom padding by checking the container's parent element's bottom
-      let bottomPadding = 16; // fallback
-      if (containerEl && containerEl.parentElement) {
-        try {
-          const parentRect = containerEl.parentElement.getBoundingClientRect();
-          const containerRect = containerEl.getBoundingClientRect();
-          const distanceToParentBottom = Math.max(
-            0,
-            parentRect.bottom - containerRect.bottom
-          );
-          // Use a small fraction of that distance (or clamp) to avoid huge paddings
-          bottomPadding = Math.min(
-            48,
-            Math.max(8, Math.round(distanceToParentBottom / 4))
-          );
-        } catch (e) {
-          console.error(e);
-        }
-      }
-      const h = Math.max(100, window.innerHeight - base - bottomPadding);
-      setListHeight(h);
-    };
-
-    // initial
     updateListHeight();
-
-    // window resize
     window.addEventListener('resize', updateListHeight);
-
-    // observe filter size changes
     const ro = new ResizeObserver(updateListHeight);
     if (filterRef.current) ro.observe(filterRef.current);
-
     return () => {
       window.removeEventListener('resize', updateListHeight);
       ro.disconnect();
     };
-  }, []);
+  }, [updateListHeight]);
 
   // measure representative card height using a hidden sample and ResizeObserver
   useEffect(() => {
