@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T14:50:56",
+  "generated_at": "2026-12-02T12:25:25",
   "overall_status": "high_risk",
   "overall_severity": "high",
   "overall_summary": "⚠️ 重点关注: 训练负荷激增（伤病高危）; Z2 有氧底座严重不足。",
@@ -45,7 +45,7 @@
   "data_window": {
     "earliest": "2019-05-25",
     "latest": "2026-11-27",
-    "total_activities": 837
+    "total_activities": 841
   },
   "config": {
     "hr_max": 197.0,
