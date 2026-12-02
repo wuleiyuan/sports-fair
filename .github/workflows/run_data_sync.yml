@@ -11,6 +11,7 @@ on:
       - run_page/keep_sync.py
       - run_page/hiking_sync.py
       - scripts/dedup_hiking.py
+      - scripts/dedup_json.py
       - scripts/compute_hiking_pb.py
       - HIKING_GPXS/**
       - src/static/activities.json
