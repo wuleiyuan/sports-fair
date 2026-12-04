@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:34:54",
+  "generated_at": "2026-12-04T00:10:04",
   "config": {
     "hr_max": 197.0,
     "hr_rest": 60.0,
@@ -17,32 +17,32 @@
     }
   },
   "acwr": {
-    "acute_7d_trimp": 216.1,
-    "chronic_28d_trimp": 54.0,
-    "acute_days_with_data": 3,
-    "chronic_days_with_data": 3,
+    "acute_7d_trimp": 371.1,
+    "chronic_28d_trimp": 92.8,
+    "acute_days_with_data": 4,
+    "chronic_days_with_data": 4,
     "ratio": 4.0,
     "status": "high_risk",
     "warning": "ACWR > 1.5 属高危伤病风险, 建议安排 1-2 天全休或极轻松交叉训练"
   },
   "tsb": {
-    "ctl": 20.2,
-    "atl": 24.6,
-    "tsb": -4.4,
-    "status": "optimal",
+    "ctl": 22.9,
+    "atl": 39.1,
+    "tsb": -16.2,
+    "status": "overtraining",
     "ctl_days": 42,
     "atl_days": 7,
-    "data_span_days": 1595
+    "data_span_days": 1597
   },
   "hr_zones": {
-    "z1_recovery": 53.4,
-    "z2_aerobic_base": 10.4,
-    "z3_aerobic": 31.8,
-    "z4_threshold": 4.3,
+    "z1_recovery": 62.0,
+    "z2_aerobic_base": 9.3,
+    "z3_aerobic": 24.8,
+    "z4_threshold": 3.9,
     "z5_anaerobic": 0.0,
     "dominant_zone": "z1",
-    "z2_pct": 10.4,
-    "polarized_pct": 63.8,
+    "z2_pct": 9.3,
+    "polarized_pct": 71.3,
     "activities_with_hr": 18,
     "window_days": 90
   },
@@ -64,11 +64,15 @@
     {
       "date": "2026-11-27",
       "trimp": 125.9
+    },
+    {
+      "date": "2026-11-29",
+      "trimp": 155.0
     }
   ],
   "data_window": {
     "earliest": "2019-05-25",
-    "latest": "2026-11-27",
-    "total_activities": 841
+    "latest": "2026-11-29",
+    "total_activities": 842
   }
 }
