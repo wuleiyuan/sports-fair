@@ -15,7 +15,9 @@ export const SW_CONTENT: string = `/**
  *      离线且无缓存: 返回 404 空响应（资源加载失败，不污染页面）
  *   4. /api/* — network-only (LLM 调用不缓存)
  *
- * 版本：sports-fair-v2.4.0 —— bump 触发旧 cache 清理
+ * 版本：sports-fair-v2.4.1 —— bump 触发旧 cache 清理
+ *   v2.4.1: SVG 改 network-first，修 /health Dashboard 空白；
+ *           SVG 不再走 stale-while-revalidate 的空响应回退。
  *
  * 历史坑:
  *   v2.3.3 及之前所有请求(含 HTML 导航)都走 staleWhileRevalidate。
@@ -24,7 +26,7 @@ export const SW_CONTENT: string = `/**
  *   → 浏览器把裸文本 Offline 当整页渲染。
  *   另外旧 HTML 引用旧 hash 的 JS, 部署新版本后旧 hash 404 → 白屏。
  */
-const CACHE_VERSION = 'sports-fair-v2.4.0';
+const CACHE_VERSION = 'sports-fair-v2.4.1';
 const STATIC_CACHE = \`\${CACHE_VERSION}-static\`;
 const DATA_CACHE = \`\${CACHE_VERSION}-data\`;
 
@@ -82,6 +84,14 @@ self.addEventListener('fetch', (event) => {
   // API 请求：network-only
   if (url.pathname.startsWith('/api/')) return;
 
+  // SVG 资源：network-first。
+  // health.svg 这类 Dashboard 图是构建产物（带 hash），不需要 stale-while-revalidate。
+  // 之前走静态资源策略时，网络抖动 + cache miss → 返回 404 空响应 → <object> 白屏。
+  if (url.pathname.endsWith('.svg')) {
+    event.respondWith(networkFirstAsset(request));
+    return;
+  }
+
   // ---- 1. 导航请求 (SPA 深链接)：network-first ----
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstNavigation(request));
@@ -122,6 +132,25 @@ async function networkFirstNavigation(request) {
         headers: { 'Content-Type': 'text/html; charset=utf-8' },
       }
     );
+  }
+}
+
+/** SVG 等构建产物：network-first，失败回退缓存，都没有才给空响应 */
+async function networkFirstAsset(request) {
+  const cache = await caches.open(STATIC_CACHE);
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      cache.put(request, response.clone()).catch(() => undefined);
+    }
+    return response;
+  } catch {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    return new Response('', {
+      status: 404,
+      headers: { 'Content-Type': 'image/svg+xml' },
+    });
   }
 }
 

@@ -95,8 +95,24 @@ export default function PersonalBests({
             );
           }
 
-          // 徒步 PB：显示距离 + 时长 + 配速
+          // 徒步 PB：三项各显示自己的指标，不能全用 distance_km
+          // （之前"最长时长/最快配速"卡片也显示 distance_km，数值和单位全错）
           const hike = pb as HikingPBEntry;
+          const main =
+            hike.label === '最长时长'
+              ? { value: hike.moving_time, unit: '' }
+              : hike.label === '最快配速'
+                ? {
+                    value: hike.pace_str.match(/[\d.]+/)?.[0] ?? hike.pace_str,
+                    unit: 'km/h',
+                  }
+                : { value: hike.distance_km.toFixed(2), unit: 'km' };
+          const detail =
+            hike.label === '最长距离'
+              ? `时长 ${hike.moving_time} · ${hike.pace_str}`
+              : hike.label === '最长时长'
+                ? `${hike.distance_km.toFixed(2)} km · ${hike.pace_str}`
+                : `${hike.distance_km.toFixed(2)} km · ${hike.moving_time}`;
           return (
             <div
               key={`hike-${hike.label}-${idx}`}
@@ -110,14 +126,14 @@ export default function PersonalBests({
                 {hike.label}
               </div>
               <div className="text-xl font-semibold tabular-nums text-white">
-                {hike.distance_km.toFixed(2)}
-                <span className="ml-1 text-sm font-normal text-gray-400">
-                  km
-                </span>
+                {main.value}
+                {main.unit && (
+                  <span className="ml-1 text-sm font-normal text-gray-400">
+                    {main.unit}
+                  </span>
+                )}
               </div>
-              <div className="mt-1 text-xs text-gray-500">
-                时长 {hike.moving_time} · {hike.pace_str}
-              </div>
+              <div className="mt-1 text-xs text-gray-500">{detail}</div>
               <div className="text-xs text-gray-600">
                 {hike.date.slice(0, 10)}
                 {hike.elev_gain ? ` · ↑${hike.elev_gain}m` : ''}

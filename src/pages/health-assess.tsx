@@ -5,7 +5,6 @@ import { useTheme } from '@/hooks/useTheme';
 import AssessmentCard from '@/components/HealthAssessment/AssessmentCard';
 import AIDiagnosticsPanel from '@/components/HealthAssessment/AIDiagnosticsPanel';
 import DeepSeekConfigPanel from '@/components/HealthAssessment/DeepSeekConfigPanel';
-import { SkeletonText } from '@/components/Skeleton';
 import {
   assessHealth,
   fetchAIGuidanceWithCache,
@@ -176,12 +175,21 @@ const HealthAssessPage: React.FC = () => {
 
           {aiState === 'loading' && (
             <div className="k-assess-text">
+              {/* 静态建议先顶上，AI 在后台跑。
+                  之前这里只有骨架屏，LLM 12s×2 超时期间整块区域空白，
+                  网络一慢就一直转圈，用户以为页面挂了。 */}
+              <p style={{ margin: 0 }}>{bundle.overall}</p>
               <p
-                style={{ color: '#FF8800', marginBottom: 12, fontWeight: 600 }}
+                style={{
+                  color: '#FF8800',
+                  marginTop: 10,
+                  marginBottom: 0,
+                  fontSize: '0.85em',
+                  fontWeight: 600,
+                }}
               >
-                AI 教练正在分析你的数据…
+                AI 教练深度分析中… 已先为你显示静态建议
               </p>
-              <SkeletonText lines={3} />
             </div>
           )}
 

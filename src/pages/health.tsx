@@ -304,14 +304,14 @@ const HealthPage: React.FC = () => {
         <section className="k-section">
           <h2 className="k-section-title">Dashboard</h2>
           <div className="k-svg-wrap">
-            <object
-              data={healthSvgUrl}
-              type="image/svg+xml"
+            {/* 用 <img> 代替 <object>：iOS Safari / PWA 下 <object> 内嵌 SVG
+                经常渲染成空白卡片；<img> 稳定且天然支持 alt 降级。 */}
+            <img
+              src={healthSvgUrl}
+              alt="健康分析 Dashboard：心率、静息心率、HRV、睡眠趋势图"
               className="k-svg-embed"
-              aria-label="Health dashboard"
-            >
-              <a href={healthSvgUrl}>下载 health.svg</a>
-            </object>
+              loading="lazy"
+            />
           </div>
         </section>
 

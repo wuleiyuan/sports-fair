@@ -766,7 +766,9 @@ async function fetchAIGuidanceOnce(
   provider?: LLMProvider
 ): Promise<AIGuidanceResponse> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12_000);
+  // 7s（原 12s）：LLM 正常 2-4s 返回，12s 太保守；配合 1 次重试，
+  // 最坏 15s 出结果。loading 态已有静态建议兜底，不再长时间空白。
+  const timeout = setTimeout(() => controller.abort(), 7_000);
 
   try {
     const payload = {
@@ -801,7 +803,7 @@ async function fetchAIGuidanceOnce(
     return (await resp.json()) as AIGuidanceResponse;
   } catch (err: unknown) {
     if (err instanceof DOMException && err.name === 'AbortError') {
-      return { aiGuidance: null, error: 'Abort: 前端 12s 超时' };
+      return { aiGuidance: null, error: 'Abort: 前端 7s 超时' };
     }
     if (err instanceof TypeError) {
       // fetch 网络错 (Failed to fetch / NetworkError)
