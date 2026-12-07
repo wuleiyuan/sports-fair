@@ -5,6 +5,12 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/) 规范。
 
+## [2.5.48] - 2026-12-07
+
+### 自动维护
+
+- 由 version-bump workflow 自动生成；提交者请手动补充真实变更
+
 ## [2.5.47] - 2026-12-02
 
 ### 自动维护
