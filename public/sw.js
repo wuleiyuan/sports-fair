@@ -12,7 +12,10 @@
  *      离线且无缓存: 返回 404 空响应（资源加载失败，不污染页面）
  *   4. /api/* — network-only (LLM 调用不缓存)
  *
- * 版本：sports-fair-v2.4.1 —— bump 触发旧 cache 清理
+ * 版本：sports-fair-v2.4.2 —— bump 触发旧 cache 清理
+ *   v2.4.2: 修「浏览器一直显示旧数据(如停在 12-02)」——数据编译进带 hash 的
+ *           JS bundle，旧 SW 缓存把旧 HTML/bundle 留住；bump 版本触发 activate
+ *           清理全部旧 cache，配合 main.tsx 的 controllerchange 自动 reload 拉新数据。
  *   v2.4.1: SVG 改 network-first，修 /health Dashboard 空白；
  *           SVG 不再走 stale-while-revalidate 的空响应回退。
  *
@@ -23,7 +26,7 @@
  *   → 浏览器把裸文本 Offline 当整页渲染。
  *   另外旧 HTML 引用旧 hash 的 JS, 部署新版本后旧 hash 404 → 白屏。
  */
-const CACHE_VERSION = 'sports-fair-v2.4.1';
+const CACHE_VERSION = 'sports-fair-v2.4.2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 

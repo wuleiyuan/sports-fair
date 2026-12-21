@@ -70,6 +70,10 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 // v2.3.0: PWA Service Worker 注册
 // 只在生产环境注册 (开发环境会被 HMR/cache 冲突搞炸)
+// v2.4.2: 检测到新版本 SW 接管后自动刷新一次，拉最新 bundle。
+//         数据编译进带 hash 的 JS，旧 SW 缓存会留住旧 HTML/bundle，
+//         导致用户浏览器一直显示旧数据；bump 版本 + 自动 reload 根治。
+let swNeedsReload = false;
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
@@ -77,9 +81,32 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       .then((reg) => {
         // 静默注册, 失败不打扰用户
         console.log('[SW] registered, scope:', reg.scope);
+
+        // 版本更新(非首次安装)检测到新 SW 安装完成 → 标记待刷新
+        reg.addEventListener('updatefound', () => {
+          const installing = reg.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', () => {
+            if (
+              installing.state === 'installed' &&
+              navigator.serviceWorker.controller
+            ) {
+              // 旧 SW 仍控制页面 + 新 SW 已安装 = 版本更新，首次安装不会命中
+              swNeedsReload = true;
+            }
+          });
+        });
       })
       .catch((err) => {
         console.warn('[SW] registration failed:', err);
       });
+
+    // 新 SW 接管(clients.claim)后自动刷新一次；refreshing 防止死循环
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing || !swNeedsReload) return;
+      refreshing = true;
+      window.location.reload();
+    });
   });
 }
