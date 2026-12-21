@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:05:29",
+  "generated_at": "2026-12-21T04:29:41",
   "overall_status": "high_risk",
   "overall_severity": "high",
   "overall_summary": "⚠️ 重点关注: Z2 有氧底座严重不足。",
@@ -44,8 +44,8 @@
   ],
   "data_window": {
     "earliest": "2019-05-25",
-    "latest": "2026-12-17",
-    "total_activities": 928
+    "latest": "2026-12-20",
+    "total_activities": 940
   },
   "config": {
     "hr_max": 197.0,

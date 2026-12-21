@@ -6001,7 +6001,7 @@
 "reps": null
 },
 {
-"run_id": 5466750810990947962,
+"run_id": 2647901295598648530,
 "name": "Route 2023-11-08 7:19pm",
 "distance": 4372.205371628223,
 "moving_time": "1:06:55",
@@ -6426,7 +6426,7 @@
 "reps": null
 },
 {
-"run_id": 804771969340522523,
+"run_id": 3844454254559273997,
 "name": "Route 2023-12-01 8:53pm",
 "distance": 10871.882735591918,
 "moving_time": "5:46:16",
@@ -9469,7 +9469,7 @@
 "reps": null
 },
 {
-"run_id": 5881341019924716638,
+"run_id": 5225168277029271302,
 "name": "Route 2026-05-04 4:02pm",
 "distance": 10295.508772496314,
 "moving_time": "7:18:53",
@@ -11118,7 +11118,7 @@
 "reps": null
 },
 {
-"run_id": 4315473646313674596,
+"run_id": 9122640084975649418,
 "name": "Route 2026-07-07 5:08pm",
 "distance": 7723.028064775642,
 "moving_time": "5:07:55",
@@ -11373,7 +11373,7 @@
 "reps": null
 },
 {
-"run_id": 1322096768145360519,
+"run_id": 6444443439214237115,
 "name": "Route 2026-07-19 1:48pm",
 "distance": 4392.758086088692,
 "moving_time": "3:08:25",
@@ -11560,7 +11560,7 @@
 "reps": null
 },
 {
-"run_id": 1739866686761206125,
+"run_id": 7030851329297090835,
 "name": "西安市 徒步",
 "distance": 10360.0,
 "moving_time": "5:59:46",
@@ -11934,7 +11934,7 @@
 "reps": null
 },
 {
-"run_id": 5547619270214334673,
+"run_id": 6574568395016555226,
 "name": "Route 2026-08-09 10:06pm",
 "distance": 6530.891094162175,
 "moving_time": "1:28:04",
@@ -12002,7 +12002,7 @@
 "reps": null
 },
 {
-"run_id": 7386191551778833430,
+"run_id": 3613851486516341268,
 "name": "Route 2026-08-10 10:25pm",
 "distance": 6544.706600339335,
 "moving_time": "1:36:56",
@@ -13294,7 +13294,7 @@
 "reps": null
 },
 {
-"run_id": 125634571443467376,
+"run_id": 841692105691861563,
 "name": "Route 2026-09-15 5:37pm",
 "distance": 11918.739585269468,
 "moving_time": "7:03:50",
@@ -13583,7 +13583,7 @@
 "reps": null
 },
 {
-"run_id": 323611116606785569,
+"run_id": 1065857935193354879,
 "name": "route_2026-10-02_5.11pm (merged)",
 "distance": 17975.269067464586,
 "moving_time": "9:18:31",
@@ -15759,6 +15759,108 @@
 "reps": null
 },
 {
+"run_id": 9223370239469697807,
+"name": "Walk from keep",
+"distance": 1246.1700439453125,
+"moving_time": "0:14:26",
+"elapsed_time": "0:14:27",
+"type": "Walk",
+"start_date": "2026-12-16 01:23:31",
+"start_date_local": "2026-12-16 09:23:31",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 1.4389954318075202,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239428534807,
+"name": "Walk from keep",
+"distance": 877.7952270507812,
+"moving_time": "0:09:56",
+"elapsed_time": "0:09:56",
+"type": "Walk",
+"start_date": "2026-12-16 12:54:05",
+"start_date_local": "2026-12-16 20:54:05",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 1.4728107836422504,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239381629807,
+"name": "Walk from keep",
+"distance": 895.4093017578125,
+"moving_time": "0:13:55",
+"elapsed_time": "0:13:55",
+"type": "Walk",
+"start_date": "2026-12-17 01:51:51",
+"start_date_local": "2026-12-17 09:51:51",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 1.072346469171033,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239372901807,
+"name": "Walk from keep",
+"distance": 1221.798828125,
+"moving_time": "0:16:03",
+"elapsed_time": "0:16:03",
+"type": "Walk",
+"start_date": "2026-12-17 04:15:11",
+"start_date_local": "2026-12-17 12:15:11",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 1.2687422929646937,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239367588807,
+"name": "Walk from keep",
+"distance": 1221.7686767578125,
+"moving_time": "0:20:10",
+"elapsed_time": "0:20:10",
+"type": "Walk",
+"start_date": "2026-12-17 05:39:37",
+"start_date_local": "2026-12-17 13:39:37",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 1.009726179138688,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239352166807,
+"name": "Walk from keep",
+"distance": 1087.47509765625,
+"moving_time": "0:18:41",
+"elapsed_time": "0:18:41",
+"type": "Walk",
+"start_date": "2026-12-17 09:58:08",
+"start_date_local": "2026-12-17 17:58:08",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 0.9700937534846119,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
 "run_id": 9223370239344438807,
 "name": "Run from keep",
 "distance": 10024.4287109375,
@@ -15773,6 +15875,108 @@
 "average_speed": 2.3476413842944965,
 "subtype": "Run",
 "elevation_gain": 19.892696254886687,
+"reps": null
+},
+{
+"run_id": 9223370239297431807,
+"name": "Walk from keep",
+"distance": 887.3380737304688,
+"moving_time": "0:13:58",
+"elapsed_time": "0:13:58",
+"type": "Walk",
+"start_date": "2026-12-18 01:15:06",
+"start_date_local": "2026-12-18 09:15:06",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 1.0588759829719196,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239246035807,
+"name": "Walk from keep",
+"distance": 1067.5926513671875,
+"moving_time": "0:14:08",
+"elapsed_time": "0:14:09",
+"type": "Walk",
+"start_date": "2026-12-18 15:31:31",
+"start_date_local": "2026-12-18 23:31:31",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 1.2589535983103626,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239127824347,
+"name": "StairStepper from keep",
+"distance": 0.0,
+"moving_time": "0:05:43",
+"elapsed_time": "0:05:43",
+"type": "StairStepper",
+"start_date": "2026-12-20 00:30:07",
+"start_date_local": "2026-12-20 08:30:07",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "",
+"average_heartrate": null,
+"average_speed": 0.0,
+"subtype": "StairStepper",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239121347807,
+"name": "Walk from keep",
+"distance": 961.6900634765625,
+"moving_time": "0:25:27",
+"elapsed_time": "0:25:28",
+"type": "Walk",
+"start_date": "2026-12-20 01:58:20",
+"start_date_local": "2026-12-20 09:58:20",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 0.6297904803382859,
+"subtype": "Walk",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239116153409,
+"name": "StairStepper from keep",
+"distance": 0.0,
+"moving_time": "0:05:31",
+"elapsed_time": "0:05:31",
+"type": "StairStepper",
+"start_date": "2026-12-20 03:44:51",
+"start_date_local": "2026-12-20 11:44:51",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "",
+"average_heartrate": null,
+"average_speed": 0.0,
+"subtype": "StairStepper",
+"elevation_gain": 0.0,
+"reps": null
+},
+{
+"run_id": 9223370239073129807,
+"name": "Walk from keep",
+"distance": 1291.3331298828125,
+"moving_time": "0:26:12",
+"elapsed_time": "0:26:12",
+"type": "Walk",
+"start_date": "2026-12-20 15:21:14",
+"start_date_local": "2026-12-20 23:21:14",
+"location_country": "{'latitude': 34.314963, 'longitude': 108.785427, 'country': '中国', 'nationCode': '156', 'province': '陕西省', 'city': '咸阳市', 'cityCode': '0910', 'district': None, 'districtCode': None, 'startLatitude': 0.0, 'startLongitude': 0.0}",
+"summary_polyline": "gqqrFsrkeU??",
+"average_heartrate": null,
+"average_speed": 0.8214587340221453,
+"subtype": "Walk",
+"elevation_gain": 0.0,
 "reps": null
 }
 ]
