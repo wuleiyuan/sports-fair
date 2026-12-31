@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:25:53",
+  "generated_at": "2026-12-31T05:28:16",
   "config": {
     "hr_max": 197.0,
     "hr_rest": 60.0,
@@ -17,33 +17,33 @@
     }
   },
   "acwr": {
-    "acute_7d_trimp": 324.9,
-    "chronic_28d_trimp": 287.8,
-    "acute_days_with_data": 2,
-    "chronic_days_with_data": 9,
-    "ratio": 1.13,
-    "status": "sweet_spot",
-    "warning": null
+    "acute_7d_trimp": 72.7,
+    "chronic_28d_trimp": 213.2,
+    "acute_days_with_data": 1,
+    "chronic_days_with_data": 6,
+    "ratio": 0.34,
+    "status": "undertrained",
+    "warning": "ACWR < 0.8 训练不足, 可逐步加量"
   },
   "tsb": {
-    "ctl": 30.4,
-    "atl": 49.3,
-    "tsb": -18.9,
-    "status": "overtraining",
+    "ctl": 25.1,
+    "atl": 19.9,
+    "tsb": 5.2,
+    "status": "fresh",
     "ctl_days": 42,
     "atl_days": 7,
-    "data_span_days": 1615
+    "data_span_days": 1626
   },
   "hr_zones": {
-    "z1_recovery": 55.8,
-    "z2_aerobic_base": 8.2,
-    "z3_aerobic": 31.8,
-    "z4_threshold": 4.3,
+    "z1_recovery": 57.3,
+    "z2_aerobic_base": 6.0,
+    "z3_aerobic": 32.3,
+    "z4_threshold": 4.4,
     "z5_anaerobic": 0.0,
     "dominant_zone": "z1",
-    "z2_pct": 8.2,
-    "polarized_pct": 64.0,
-    "activities_with_hr": 17,
+    "z2_pct": 6.0,
+    "polarized_pct": 63.3,
+    "activities_with_hr": 16,
     "window_days": 90
   },
   "cadence": null,
@@ -84,11 +84,15 @@
     {
       "date": "2026-12-17",
       "trimp": 148.5
+    },
+    {
+      "date": "2026-12-28",
+      "trimp": 72.7
     }
   ],
   "data_window": {
     "earliest": "2019-05-25",
-    "latest": "2026-12-20",
-    "total_activities": 940
+    "latest": "2026-12-28",
+    "total_activities": 941
   }
 }
